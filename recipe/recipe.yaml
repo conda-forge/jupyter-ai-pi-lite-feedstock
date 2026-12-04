@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.1.2"
+  version: "0.2.2"
 
 recipe:
   name: jupyter-ai-pi-lite
@@ -16,7 +16,7 @@ outputs:
       name: jupyter-ai-pi-lite
     source:
       url: https://pypi.org/packages/source/j/jupyter-ai-pi-lite/jupyter_ai_pi_lite-${{ version }}.tar.gz
-      sha256: bddba92ac51e985c170896841886d3496d005fcae8e5bcc69c5954bc91ae7806
+      sha256: 5b0911c7ffd134c698a8b9803b7ebcaf3abcecec12876d8446e732b18ae54ae4
     build:
       noarch: python
       script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
@@ -29,12 +29,12 @@ outputs:
         - pip
       run:
         - python >=${{ python_min }}
-        - jupyter-ai-agent-lite >=0.21.0,<0.22
-        - jupyter-ai-persona-manager >=0.3.0a0,<0.4
+        - jupyter-ai-agent-lite >=0.22.0,<0.23
+        - jupyter-ai-persona-manager >=0.4.0,<0.5
         - jupyter-chat-components >=0.7.0,<0.8
         - jupyter-mcp-manager >=0.2.0,<0.3
         - jupyter-secrets-manager >=0.5,<0.6
-        - jupyterlab-chat >=0.25.2,<0.26
+        - jupyterlab-chat >=0.26.0,<0.27
     tests:
       - python:
           python_version:
@@ -59,7 +59,7 @@ outputs:
       name: jupyter-ai-pi-lite-terminal
     source:
       url: https://pypi.org/packages/source/j/jupyter-ai-pi-lite-terminal/jupyter_ai_pi_lite_terminal-${{ version }}.tar.gz
-      sha256: 34940061e70f75948d6452d123ece84ed3c0165ee410e945072008192f31d994
+      sha256: 53e8a085a4101fd08f94aef866898a52b67a5549d0d9fc3c1d16d31082a9d5ab
     build:
       noarch: python
       script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
@@ -74,7 +74,7 @@ outputs:
         - python >=${{ python_min }}
         - ${{ pin_subpackage("jupyter-ai-pi-lite", exact=True) }}
         - jupyterlite-core >=0.8.6
-        - jupyterlite-terminal >=1.6.2,<2
+        - jupyterlite-terminal >=1.8.0,<2
     tests:
       - python:
           python_version:
