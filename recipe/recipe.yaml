@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.2.5"
+  version: "0.2.6"
 
 recipe:
   name: jupyter-ai-pi-lite
@@ -16,7 +16,7 @@ outputs:
       name: jupyter-ai-pi-lite
     source:
       url: https://pypi.org/packages/source/j/jupyter-ai-pi-lite/jupyter_ai_pi_lite-${{ version }}.tar.gz
-      sha256: 57057b52ddf7f3770e7c7ce48990f31097ec97b203b9458da844c44686ef7f73
+      sha256: dd8aac9c1e3edbb3489cef708ad462251d69f9cace231508bfd2234edde0e56b
     build:
       noarch: python
       script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
@@ -59,7 +59,7 @@ outputs:
       name: jupyter-ai-pi-lite-terminal
     source:
       url: https://pypi.org/packages/source/j/jupyter-ai-pi-lite-terminal/jupyter_ai_pi_lite_terminal-${{ version }}.tar.gz
-      sha256: 2ec1ead332dfef4b01de36897e3401d450d743df3a5a1b5da5095492e4641a9a
+      sha256: 3934af132f012d3739acc3af9c4fa29fa6ccd832b1216e435dace6e598d8671e
     build:
       noarch: python
       script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
